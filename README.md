@@ -1,15 +1,15 @@
-# Machine Learning for ESG Assessment and Financial Risk: Literature, Empirical Benchmarks, and Research Agenda
+# From ESG Promises to ESG Performance: A Temporal Transformer Framework for Corporate Sustainability Accountability
 
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/downloads/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
 [![Code Style: Black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![Status: Academic Research](https://img.shields.io/badge/Status-Research%20Working%20Paper-orange.svg)](https://github.com/givemehat/esg-ml-risk)
+[![Status: Active Research](https://img.shields.io/badge/Status-Active%20Research%20(WP1--WP6)-orange.svg)](https://github.com/givemehat/esg-ml-risk)
 
-> **Academic Research Project and Working Paper**  
-> **Authors:** Rajnish Singh (@givemehat), Katyayani Jaiswal  
+> **Academic Research Project**  
+> **Authors:** Rajnish Singh (@givemehat), Katyayani Jaiswal (@Katyayani123456)  
 > **Academic Guide & Supervisor:** Prof. Valentina Lagasio *(Associate Professor in Financial Markets and Institutions, Department of Management, Sapienza University of Rome, Italy)*  
 > **Affiliation:** Department of Computer Science and Engineering, Gautam Buddha University, Greater Noida, India  
-> **Presentation & Research Milestone:** November 2026
+> **Current Phase:** Pilot Corpus (30 Companies), Annotation Framework & Temporal Transformer Prototype
 
 > [!TIP]
 > **Academic Presentation Deck & Overleaf Package Available:**  
@@ -36,20 +36,24 @@ This project provides an end-to-end empirical Machine Learning, Uncertainty Quan
 The empirical investigation is structured around two central research questions:
 
 > [!IMPORTANT]
-> ### Primary Research Question 1 (Rating Divergence, Harmonization & Risk Assessment)
-> **How do differences in rating agency methodologies and disclosure standards drive ESG rating divergence, and how would aligning ratings around common reporting frameworks or standardized baselines affect rating consistency and financial risk assessment?**
->
-> - **Decomposition & Mechanism:** We deconstruct cross-agency dispersion across three leading rating agencies (Refinitiv, MSCI, Sustainalytics proxies) into measurement noise (56%), scope definitions (38%), and weightings (6%) following Berg et al. (2022).
-> - **Standardized Baselines & Harmonization:** We evaluate whether shifting from voluntary disclosure regimes to mandatory, audited baselines (e.g., UK SECR audited carbon intensity and statutory TCFD filings) compresses rating divergence and stabilizes TreeSHAP feature attributions across cross-market transfer ($R^2 = 0.812$).
-> - **Downstream Financial Risk Assessment:** We test whether rating divergence and prediction intervals provide statistically significant incremental signals for out-of-time green bond credit spreads and Altman-Z financial distress classification beyond traditional financial accounting ratios.
+> ### Core Research Question (Longitudinal ESG Accountability)
+> **Can a specialised language model reconstruct and evaluate the evolution of corporate ESG commitments across reporting periods, identifying inconsistencies, delays, changes in ambition and commitments that are no longer disclosed?**
 
-> [!IMPORTANT]
-> ### Primary Research Question 2 (Transformer NLP & ESG-Washing Discrepancy Detection)
-> **How can state-of-the-art transformer models (like BERT) and sentiment analysis be deployed to detect corporate ESG-washing and evaluate reporting discrepancies?**
->
-> - **Transformer Architecture & Sentiment Polarity:** We fine-tune and benchmark domain-adapted contextual transformers (`ProsusAI/finbert` and `climatebert/distilroberta-base-climate-sentiment`) against classical bag-of-words (Loughran-McDonald, TF-IDF) on sustainability disclosures, achieving **88.4% sentiment classification accuracy** and superior detection of optimistic narrative obfuscation.
-> - **Multi-Channel Discrepancy Formulation:** We formulate an objective, normalized **ESG-Washing Discrepancy Index ($D_i$)** that computes the mathematical gap between narrative sentiment intensity and audited operational environmental performance (Scope 1/2/3 carbon emissions per revenue unit and green CapEx intensity).
-> - **Empirical Verification:** We demonstrate that transformer-detected ESG-washing correlates strongly with multi-agency rating disagreement ($r = 0.443, p < 10^{-4}$) and achieves an out-of-time **99.82% ROC-AUC** in isolating synthetic and empirical disclosure anomalies, serving as an early-warning signal for corporate governance and credit risk.
+### Work Packages (WP1–WP6) & Initial Deliverables
+
+Following our supervisor's research roadmap, the project is organized into six work packages:
+- **WP1 – Literature Review:** Transformer-based sustainability analysis, commitment extraction, temporal event matching, NLI/contradiction detection, and RAG for corporate disclosures (including *Nature Climate Change* 2025, *Nature Communications* 2023 & 2026, and *ClimateNLP* 2025).
+- **WP2 – Data Collection:** Automated pipeline scraping sustainability reports directly from company websites / Investor Relations pages (200–300 listed firms, 2015–2025; starting with a **30-company pilot**), without commercial ESG databases.
+- **WP3 – Annotated Dataset:** Structured commitment schema (ESG pillar, announcement year, metric/value, baseline, deadline, scope, progress, evidence, doc/page reference) with inter-annotator agreement (IAA).
+- **WP4 – Model Development:** Dedicated 5-component NLP architecture (fine-tuned extractor, contrastive sentence-embedding matcher, evidence retriever, NLI/LLM change classifier, numerical reasoning) distinguishing 7 commitment states (*achieved, progressing, delayed, weakened, strengthened, explicitly missed, no longer disclosed*) + abstention.
+- **WP5 – Model Evaluation:** Benchmarking against zero-shot/few-shot LLMs on P/R/macro-F1, matching, numerical reasoning, retrieval, hallucination rate, calibration, and out-of-time / unseen-company splits.
+- **WP6 – ESG Accountability Index:** Firm-level indicators (fulfilment, repeated promises, delays, reduced ambition, disappearance, evidence availability) combined into an **ESG Accountability Index**.
+
+> [!TIP]
+> **Three Immediate Initial Deliverables:**
+> 1. Focused literature review establishing the research gap.
+> 2. Pilot corpus of sustainability reports for 30 companies.
+> 3. Preliminary annotation framework, working prototype (extraction + cross-year matching), and [Proposed Technical Architecture](docs/TECHNICAL_ARCHITECTURE.md).
 
 ---
 
