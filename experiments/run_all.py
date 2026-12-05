@@ -9,6 +9,7 @@ import sys
 import json
 import numpy as np
 import pandas as pd
+import lightgbm as lgb
 
 # Add project root to sys.path
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -137,10 +138,15 @@ def main():
     q_low, q_med, q_high = uncertainty_suite.predict_quantile_intervals(test_df[all_features_reg])
     q_eval = uncertainty_suite.evaluate_intervals(test_df["consensus_esg"].values, q_low, q_high, alpha=0.20)
 
-    # Conformal Prediction on LightGBM
-    best_base_reg = tabular_suite.models_reg["LightGBM"]
-    uncertainty_suite.calibrate_conformal_prediction(best_base_reg, calib_set[all_features_reg], calib_set["consensus_esg"], confidence_level=0.90)
-    c_low, c_point, c_high = uncertainty_suite.predict_conformal_intervals(best_base_reg, test_df[all_features_reg])
+    # Conformal Prediction on LightGBM. Base model trains only on core_train;
+    # calibration (2022) and test (2023-2025) are untouched out-of-time samples.
+    conformal_base = lgb.LGBMRegressor(
+        n_estimators=150, max_depth=5, learning_rate=0.05,
+        random_state=42, n_jobs=1, verbose=-1
+    )
+    conformal_base.fit(core_train[all_features_reg], core_train["consensus_esg"])
+    uncertainty_suite.calibrate_conformal_prediction(conformal_base, calib_set[all_features_reg], calib_set["consensus_esg"], confidence_level=0.90)
+    c_low, c_point, c_high = uncertainty_suite.predict_conformal_intervals(conformal_base, test_df[all_features_reg])
     c_eval = uncertainty_suite.evaluate_intervals(test_df["consensus_esg"].values, c_low, c_high, alpha=0.10)
 
     uncertainty_results = {
