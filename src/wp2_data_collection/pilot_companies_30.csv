@@ -1,0 +1,31 @@
+company_id,company_name,ticker,sector,country,ir_sustainability_url
+C01,Shell plc,SHEL,Energy,UK,https://www.shell.com/sustainability/sustainability-reporting-and-performance-data.html
+C02,BP plc,BP,Energy,UK,https://www.bp.com/en/global/corporate/sustainability/reporting-and-downloads.html
+C03,TotalEnergies SE,TTE,Energy,France,https://totalenergies.com/sustainability/reports-and-indicators
+C04,ExxonMobil Corp,XOM,Energy,USA,https://corporate.exxonmobil.com/sustainability-and-reports
+C05,Chevron Corp,CVX,Energy,USA,https://www.chevron.com/sustainability/reports-and-downloads
+C06,Microsoft Corp,MSFT,Technology,USA,https://www.microsoft.com/en-us/corporate-responsibility/sustainability-report
+C07,Apple Inc,AAPL,Technology,USA,https://www.apple.com/environment/
+C08,Alphabet Inc,GOOGL,Technology,USA,https://sustainability.google/reports/
+C09,SAP SE,SAP,Technology,Germany,https://www.sap.com/about/company/purpose-and-sustainability/integrated-reports.html
+C10,Siemens AG,SIE,Industrials,Germany,https://www.siemens.com/global/en/company/sustainability/sustainability-reports.html
+C11,Schneider Electric SE,SU,Industrials,France,https://www.se.com/ww/en/about-us/sustainability/sustainability-reports.html
+C12,Unilever plc,ULVR,Consumer Staples,UK,https://www.unilever.com/sustainability/responsible-business/reporting-and-data/
+C13,Nestle SA,NESN,Consumer Staples,Switzerland,https://www.nestle.com/sustainability/performance-reporting
+C14,Coca-Cola Co,KO,Consumer Staples,USA,https://www.coca-colacompany.com/reports
+C15,PepsiCo Inc,PEP,Consumer Staples,USA,https://www.pepsico.com/our-impact/esg-topics-a-z/esg-reporting
+C16,HSBC Holdings plc,HSBA,Financials,UK,https://www.hsbc.com/who-we-are/esg-and-responsible-business/esg-reporting-centre
+C17,Barclays plc,BARC,Financials,UK,https://home.barclays/sustainability/esg-resource-hub/reporting-and-disclosures/
+C18,JPMorgan Chase & Co,JPM,Financials,USA,https://www.jpmorganchase.com/about/governance/esg
+C19,BNP Paribas SA,BNP,Financials,France,https://group.bnpparibas/en/our-commitments/sustainability-reports
+C20,AstraZeneca plc,AZN,Healthcare,UK,https://www.astrazeneca.com/sustainability/resources.html
+C21,Novartis AG,NOVN,Healthcare,Switzerland,https://www.novartis.com/esg/reporting-and-transparency
+C22,Pfizer Inc,PFE,Healthcare,USA,https://www.pfizer.com/about/responsibility/esg-report
+C23,Rio Tinto plc,RIO,Materials,UK,https://www.riotinto.com/en/sustainability/reporting
+C24,BHP Group Ltd,BHP,Materials,Australia,https://www.bhp.com/sustainability/reporting
+C25,ArcelorMittal SA,MT,Materials,Luxembourg,https://corporate.arcelormittal.com/sustainability/reporting-hub
+C26,Enel SpA,ENEL,Utilities,Italy,https://www.enel.com/investors/sustainability
+C27,Iberdrola SA,IBE,Utilities,Spain,https://www.iberdrola.com/sustainability/sustainability-reports
+C28,RWE AG,RWE,Utilities,Germany,https://www.rwe.com/en/responsibility-and-sustainability/cr-reports/
+C29,Toyota Motor Corp,TM,Consumer Discretionary,Japan,https://global.toyota/en/sustainability/report/
+C30,Volkswagen AG,VOW3,Consumer Discretionary,Germany,https://www.volkswagen-group.com/en/sustainability-reporting-15759
